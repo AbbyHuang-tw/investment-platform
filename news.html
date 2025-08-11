@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新聞資訊 - 投資資訊平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .positive { color: var(--success-color); }
+        .negative { color: var(--accent-color); }
+        .neutral { color: var(--warning-color); }
+        
+        .news-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .news-item:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .news-item.breaking {
+            border-left-color: var(--accent-color);
+            background: linear-gradient(135deg, #fff5f5, #fff);
+        }
+        
+        .news-item.important {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(135deg, #fffbf0, #fff);
+        }
+        
+        .market-sentiment {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .category-filter {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .sentiment-indicator {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .sentiment-indicator.positive {
+            background-color: rgba(39, 174, 96, 0.1);
+            border: 1px solid var(--success-color);
+        }
+        
+        .sentiment-indicator.negative {
+            background-color: rgba(231, 76, 60, 0.1);
+            border: 1px solid var(--accent-color);
+        }
+        
+        .sentiment-indicator.neutral {
+            background-color: rgba(243, 156, 18, 0.1);
+            border: 1px solid var(--warning-color);
+        }
+        
+        .news-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .news-tag.breaking {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .news-tag.important {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .news-tag.earnings {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .news-tag.analyst {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .time-badge {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-chart-line me-2"></i>投資資訊平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company-detail.html">公司詳情</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="financial-analysis.html">財務分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="technical-analysis.html">技術分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="earnings.html">財報專區</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparison.html">同業比較</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="news.html">新聞資訊</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2">登入</button>
+                    <button class="btn btn-primary">註冊</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 頁面標題 -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 mb-3">新聞資訊</h1>
+                    <p class="lead">即時掌握市場動態、重大訊息和專業分析報告</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="搜尋新聞關鍵字...">
+                        <button class="btn btn-light" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容 -->
+    <main class="py-5">
+        <div class="container">
+            <!-- 市場情緒分析 -->
+            <div class="market-sentiment">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h4><i class="fas fa-chart-line me-2"></i>市場情緒分析</h4>
+                        <p class="mb-3">基於新聞情感分析的最新市場情緒指標</p>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h6>整體情緒</h6>
+                                <h4 class="positive">樂觀</h4>
+                                <small>+15% 較昨日</small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>科技股情緒</h6>
+                                <h4 class="positive">積極</h4>
+                                <small>+8% 較昨日</small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>金融股情緒</h6>
+                                <h4 class="neutral">中性</h4>
+                                <small>+2% 較昨日</small>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>傳產股情緒</h6>
+                                <h4 class="negative">謹慎</h4>
+                                <small>-5% 較昨日</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="chart-container">
+                            <canvas id="sentimentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分類篩選器 -->
+            <div class="category-filter">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-filter me-2"></i>新聞分類</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="category" id="all" checked>
+                            <label class="btn btn-outline-primary" for="all">全部</label>
+                            
+                            <input type="radio" class="btn-check" name="category" id="breaking">
+                            <label class="btn btn-outline-danger" for="breaking">即時</label>
+                            
+                            <input type="radio" class="btn-check" name="category" id="earnings">
+                            <label class="btn btn-outline-success" for="earnings">財報</label>
+                            
+                            <input type="radio" class="btn-check" name="category" id="analyst">
+                            <label class="btn btn-outline-info" for="analyst">分析師</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 新聞列表 -->
+            <div class="row">
+                <div class="col-md-8">
+                    <!-- 即時新聞 -->
+                    <div class="news-item breaking">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag breaking">即時</span>
+                                <span class="news-tag important">重要</span>
+                                <span class="time-badge ms-2">2分鐘前</span>
+                            </div>
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                        </div>
+                        <h5>台積電宣布擴大5nm製程產能，預計投資新台幣1,000億元</h5>
+                        <p class="text-muted">台積電今日宣布將擴大5nm製程產能，預計投資新台幣1,000億元，以因應AI、5G等新興應用需求。此舉將進一步鞏固台積電在先進製程的領先地位...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：經濟日報</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag earnings">財報</span>
+                                <span class="time-badge ms-2">15分鐘前</span>
+                            </div>
+                        </div>
+                        <h5>聯發科Q4財報超預期，營收年增12.5%</h5>
+                        <p class="text-muted">聯發科公布2024年第四季財報，營收達新台幣1,452億元，年增12.5%，淨利458億元，EPS 2.85元，優於市場預期。主要受惠於5G手機晶片需求強勁...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：工商時報</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag analyst">分析師</span>
+                                <span class="time-badge ms-2">1小時前</span>
+                            </div>
+                        </div>
+                        <h5>美系外資調升台積電目標價至650元，維持買進評級</h5>
+                        <p class="text-muted">美系外資最新報告指出，看好台積電在先進製程的技術優勢，以及AI、5G等新興應用的強勁需求，將目標價從620元調升至650元，維持買進評級...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：鉅亨網</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item important">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag important">重要</span>
+                                <span class="time-badge ms-2">2小時前</span>
+                            </div>
+                        </div>
+                        <h5>央行宣布維持利率不變，符合市場預期</h5>
+                        <p class="text-muted">中央銀行今日召開理監事會議，決議維持重貼現率在1.875%不變，符合市場預期。央行表示，國內經濟穩健成長，通膨壓力可控，將持續關注國際經濟情勢變化...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：中央社</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag earnings">財報</span>
+                                <span class="time-badge ms-2">3小時前</span>
+                            </div>
+                        </div>
+                        <h5>鴻海Q4財報亮眼，電動車業務成長強勁</h5>
+                        <p class="text-muted">鴻海公布2024年第四季財報，營收達新台幣2.1兆元，年增8.3%，淨利1,250億元，EPS 9.05元。電動車業務表現亮眼，營收年增35%，成為新的成長動能...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：蘋果日報</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="news-tag analyst">分析師</span>
+                                <span class="time-badge ms-2">4小時前</span>
+                            </div>
+                        </div>
+                        <h5>日系外資看好聯發科5G晶片市占率提升</h5>
+                        <p class="text-muted">日系外資最新報告指出，聯發科在5G手機晶片市場的市占率持續提升，預估2024年將達到35%，主要受惠於中低階5G手機需求強勁，以及技術競爭力提升...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">來源：MoneyDJ</small>
+                            <button class="btn btn-sm btn-outline-primary">閱讀更多</button>
+                        </div>
+                    </div>
+
+                    <!-- 分頁 -->
+                    <nav aria-label="新聞分頁">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">上一頁</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">下一頁</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="col-md-4">
+                    <!-- 熱門新聞 -->
+                    <div class="news-card">
+                        <h5><i class="fas fa-fire me-2"></i>熱門新聞</h5>
+                        <div class="news-item">
+                            <h6>台積電股價創新高，市值突破20兆元</h6>
+                            <small class="text-muted">2小時前</small>
+                        </div>
+                        <div class="news-item">
+                            <h6>聯發科5G晶片市占率超越高通</h6>
+                            <small class="text-muted">4小時前</small>
+                        </div>
+                        <div class="news-item">
+                            <h6>鴻海電動車業務獲利貢獻提升</h6>
+                            <small class="text-muted">6小時前</small>
+                        </div>
+                        <div class="news-item">
+                            <h6>央行維持利率不變，符合預期</h6>
+                            <small class="text-muted">8小時前</small>
+                        </div>
+                    </div>
+
+                    <!-- 市場情緒指標 -->
+                    <div class="news-card">
+                        <h5><i class="fas fa-chart-pie me-2"></i>市場情緒指標</h5>
+                        <div class="sentiment-indicator positive">
+                            <h6>科技股</h6>
+                            <h4 class="positive">75%</h4>
+                            <small>樂觀情緒</small>
+                        </div>
+                        <div class="sentiment-indicator neutral">
+                            <h6>金融股</h6>
+                            <h4 class="neutral">52%</h4>
+                            <small>中性情緒</small>
+                        </div>
+                        <div class="sentiment-indicator negative">
+                            <h6>傳產股</h6>
+                            <h4 class="negative">38%</h4>
+                            <small>謹慎情緒</small>
+                        </div>
+                    </div>
+
+                    <!-- 重大訊息 -->
+                    <div class="news-card">
+                        <h5><i class="fas fa-bell me-2"></i>重大訊息</h5>
+                        <div class="news-item important">
+                            <h6>台積電法說會將於下週舉行</h6>
+                            <small class="text-muted">預計公布Q4財報及2024年展望</small>
+                        </div>
+                        <div class="news-item">
+                            <h6>聯發科將舉行技術論壇</h6>
+                            <small class="text-muted">展示最新5G及AI技術</small>
+                        </div>
+                        <div class="news-item">
+                            <h6>鴻海電動車新廠動工</h6>
+                            <small class="text-muted">預計2025年投產</small>
+                        </div>
+                    </div>
+
+                    <!-- 產業動態 -->
+                    <div class="news-card">
+                        <h5><i class="fas fa-industry me-2"></i>產業動態</h5>
+                        <div class="chart-container">
+                            <canvas id="industryNewsChart"></canvas>
+                        </div>
+                        <div class="row text-center mt-3">
+                            <div class="col-4">
+                                <h6>科技</h6>
+                                <p class="mb-0 positive">45%</p>
+                            </div>
+                            <div class="col-4">
+                                <h6>金融</h6>
+                                <p class="mb-0 neutral">30%</p>
+                            </div>
+                            <div class="col-4">
+                                <h6>傳產</h6>
+                                <p class="mb-0 negative">25%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 法說會資訊 -->
+            <div class="news-card mt-4">
+                <h4><i class="fas fa-microphone me-2"></i>法說會資訊</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="news-item">
+                            <h6>台積電法說會</h6>
+                            <p class="text-muted">時間：2024年1月18日 14:00<br>
+                            地點：新竹科學園區<br>
+                            重點：Q4財報、2024年展望、先進製程進展</p>
+                            <button class="btn btn-sm btn-primary">設定提醒</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="news-item">
+                            <h6>聯發科法說會</h6>
+                            <p class="text-muted">時間：2024年1月25日 14:00<br>
+                            地點：台北市信義區<br>
+                            重點：Q4財報、5G晶片市占率、AI布局</p>
+                            <button class="btn btn-sm btn-primary">設定提醒</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>投資資訊平台</h5>
+                    <p>提供專業的股票分析工具和投資決策支援</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 投資資訊平台. 保留所有權利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 市場情緒圖
+        const sentimentCtx = document.getElementById('sentimentChart').getContext('2d');
+        new Chart(sentimentCtx, {
+            type: 'line',
+            data: {
+                labels: ['1/1', '1/2', '1/3', '1/4', '1/5', '1/6', '1/7'],
+                datasets: [{
+                    label: '整體情緒',
+                    data: [65, 68, 72, 70, 75, 78, 82],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            color: 'white'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 產業新聞分布圖
+        const industryNewsCtx = document.getElementById('industryNewsChart').getContext('2d');
+        new Chart(industryNewsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['科技', '金融', '傳產'],
+                datasets: [{
+                    data: [45, 30, 25],
+                    backgroundColor: ['#3498db', '#e74c3c', '#f39c12']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

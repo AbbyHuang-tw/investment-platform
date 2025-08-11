@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投資資訊平台 - 專業的股票分析工具</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .market-overview {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .stock-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .positive { color: var(--success-color); }
+        .negative { color: var(--accent-color); }
+        
+        .search-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line me-2"></i>投資資訊平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company-detail.html">公司詳情</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="financial-analysis.html">財務分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="technical-analysis.html">技術分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="earnings.html">財報專區</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparison.html">同業比較</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">新聞資訊</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2">登入</button>
+                    <button class="btn btn-primary">註冊</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容 -->
+    <main>
+        <!-- 英雄區塊 -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 mb-4">專業的投資分析平台</h1>
+                <p class="lead mb-5">提供全面的財務分析、技術指標、同業比較等專業工具</p>
+                
+                <!-- 搜尋框 -->
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="search-box">
+                            <div class="input-group input-group-lg">
+                                <input type="text" class="form-control" placeholder="搜尋股票代碼或公司名稱...">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search"></i> 搜尋
+                                </button>
+                            </div>
+                            <div class="mt-3">
+                                <small class="text-muted">熱門搜尋：台積電(2330) | 聯發科(2454) | 鴻海(2317)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能特色 -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">平台特色功能</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h4>財務分析</h4>
+                            <p>提供詳細的財務指標分析，包含營收、獲利能力、經營效率等多維度數據</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>技術分析</h4>
+                            <p>K線圖、技術指標、形態分析等專業工具，輔助投資決策</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h4>同業比較</h4>
+                            <p>與競爭對手進行財務指標比較，了解市場地位和競爭優勢</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h4>財報專區</h4>
+                            <p>財報速覽、分析師評級、圖解財報等專業財報分析工具</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <h4>新聞資訊</h4>
+                            <p>即時新聞、重大訊息、法說會內容等最新市場資訊</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h4>股票健診</h4>
+                            <p>綜合評分系統，評估公司財務健康狀況和投資價值</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 市場概覽 -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">市場概覽</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="market-overview">
+                            <h5><i class="fas fa-chart-line me-2"></i>台股指數</h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <h3 class="positive">17,850.21</h3>
+                                    <p class="positive">+125.30 (+0.71%)</p>
+                                </div>
+                                <div class="col-6">
+                                    <canvas id="taiwanIndexChart" width="200" height="100"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="market-overview">
+                            <h5><i class="fas fa-dollar-sign me-2"></i>熱門股票</h5>
+                            <div class="stock-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>台積電 (2330)</strong>
+                                        <br><small class="text-muted">台灣積體電路製造</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="positive">$580</div>
+                                        <small class="positive">+15 (+2.66%)</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stock-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>聯發科 (2454)</strong>
+                                        <br><small class="text-muted">聯發科技</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="negative">$720</div>
+                                        <small class="negative">-8 (-1.10%)</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stock-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>鴻海 (2317)</strong>
+                                        <br><small class="text-muted">鴻海精密工業</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="positive">$105</div>
+                                        <small class="positive">+2 (+1.94%)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>投資資訊平台</h5>
+                    <p>提供專業的股票分析工具和投資決策支援</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 投資資訊平台. 保留所有權利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 台股指數圖表
+        const ctx = document.getElementById('taiwanIndexChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'],
+                datasets: [{
+                    label: '台股指數',
+                    data: [17700, 17750, 17800, 17850, 17850, 17850],
+                    borderColor: '#27ae60',
+                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        display: false
+                    },
+                    x: {
+                        display: false
+                    }
+                },
+                elements: {
+                    point: {
+                        radius: 0
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

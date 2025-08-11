@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台積電(2330) - 公司詳情 | 投資資訊平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .company-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .stock-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .price-change {
+            font-size: 1.2rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+        
+        .positive { color: var(--success-color); }
+        .negative { color: var(--accent-color); }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 0 0 10px 10px;
+            padding: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--primary-color);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-chart-line me-2"></i>投資資訊平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="company-detail.html">公司詳情</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="financial-analysis.html">財務分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="technical-analysis.html">技術分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="earnings.html">財報專區</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparison.html">同業比較</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">新聞資訊</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 公司標題區 -->
+    <section class="company-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>台積電 (2330)</h1>
+                    <p class="lead mb-0">台灣積體電路製造股份有限公司</p>
+                    <small>半導體製造業 | 成立於1987年 | 總部：新竹市</small>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="stock-price positive">$580</div>
+                    <div class="price-change positive">+15 (+2.66%)</div>
+                    <small>今日 14:30 更新</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容 -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- 左側欄 -->
+                <div class="col-md-8">
+                    <!-- 標籤頁 -->
+                    <ul class="nav nav-tabs" id="companyTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
+                                <i class="fas fa-info-circle me-2"></i>公司概覽
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="financial-tab" data-bs-toggle="tab" data-bs-target="#financial" type="button" role="tab">
+                                <i class="fas fa-chart-bar me-2"></i>財務分析
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="technical-tab" data-bs-toggle="tab" data-bs-target="#technical" type="button" role="tab">
+                                <i class="fas fa-chart-line me-2"></i>技術分析
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="news-tab" data-bs-toggle="tab" data-bs-target="#news" type="button" role="tab">
+                                <i class="fas fa-newspaper me-2"></i>新聞資訊
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="companyTabsContent">
+                        <!-- 公司概覽 -->
+                        <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                            <h4>公司簡介</h4>
+                            <p>台積電是全球最大的專業積體電路製造服務公司，提供先進的製程技術和設計服務。公司專注於為客戶提供最佳的製程技術、設計服務和製造平台。</p>
+                            
+                            <!-- 新增詳細公司資訊 -->
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6><i class="fas fa-chart-line me-2"></i>基本資訊</h6>
+                                        <div class="metric-item">
+                                            <span>市值(億)</span>
+                                            <span>$152,000</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>產業別</span>
+                                            <span>半導體製造業</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>掛牌年數</span>
+                                            <span>37年</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>成立年數</span>
+                                            <span>37年</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>1年最高股價</span>
+                                            <span class="positive">$688</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>1年最低股價</span>
+                                            <span class="negative">$433</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>三個月日均成交張數(張)</span>
+                                            <span>45,230</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>PER</span>
+                                            <span>18.5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6><i class="fas fa-tools me-2"></i>衍生商品與業務</h6>
+                                        <div class="metric-item">
+                                            <span>股票期貨</span>
+                                            <span class="positive">有</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>股票選擇權</span>
+                                            <span class="positive">有</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>權證</span>
+                                            <span class="positive">有</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>公司債</span>
+                                            <span class="positive">有</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>私募股</span>
+                                            <span class="negative">無</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>特別股</span>
+                                            <span class="negative">無</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>員工人數</span>
+                                            <span>65,000人</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>主要業務</span>
+                                            <span>積體電路製造</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 相關產業與概念 -->
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6><i class="fas fa-industry me-2"></i>相關產業</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-primary">半導體製造</span>
+                                            <span class="badge bg-primary">晶圓代工</span>
+                                            <span class="badge bg-primary">IC設計服務</span>
+                                            <span class="badge bg-primary">先進製程</span>
+                                            <span class="badge bg-primary">封裝測試</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6><i class="fas fa-building me-2"></i>相關集團</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-secondary">台積電集團</span>
+                                            <span class="badge bg-secondary">台灣半導體產業</span>
+                                            <span class="badge bg-secondary">全球晶圓代工聯盟</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-4">主要產品與服務</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6>產品營收佔比 (2023年)</h6>
+                                        <canvas id="revenueChart" width="300" height="200"></canvas>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6>相關概念</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-primary">AI人工智慧</span>
+                                            <span class="badge bg-primary">工業4.0</span>
+                                            <span class="badge bg-primary">半導體</span>
+                                            <span class="badge bg-primary">5G通訊</span>
+                                            <span class="badge bg-primary">電動車</span>
+                                            <span class="badge bg-primary">元宇宙</span>
+                                            <span class="badge bg-primary">量子運算</span>
+                                            <span class="badge bg-primary">邊緣運算</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 財務分析 -->
+                        <div class="tab-pane fade" id="financial" role="tabpanel">
+                            <h4>財務指標</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6>關鍵財務指標</h6>
+                                        <div class="metric-item">
+                                            <span>市值</span>
+                                            <span>$15.2兆</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>本益比 (P/E)</span>
+                                            <span>18.5</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>股價淨值比 (P/B)</span>
+                                            <span>5.2</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>ROE</span>
+                                            <span class="positive">28.5%</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span>ROA</span>
+                                            <span class="positive">15.8%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-card">
+                                        <h6>營收趨勢</h6>
+                                        <canvas id="revenueTrendChart" width="300" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 技術分析 -->
+                        <div class="tab-pane fade" id="technical" role="tabpanel">
+                            <h4>技術分析</h4>
+                            <div class="info-card">
+                                <h6>K線圖</h6>
+                                <canvas id="klineChart" width="600" height="300"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 新聞資訊 -->
+                        <div class="tab-pane fade" id="news" role="tabpanel">
+                            <h4>最新新聞</h4>
+                            <div class="news-item mb-3 p-3 border rounded">
+                                <h6>台積電宣布3奈米製程量產</h6>
+                                <p class="text-muted mb-2">2024-01-15 | 科技新聞</p>
+                                <p>台積電今日宣布3奈米製程正式量產，預計將為公司帶來新的營收成長動能...</p>
+                            </div>
+                            <div class="news-item mb-3 p-3 border rounded">
+                                <h6>台積電獲蘋果大單，股價創新高</h6>
+                                <p class="text-muted mb-2">2024-01-14 | 財經新聞</p>
+                                <p>台積電獲得蘋果新一代晶片訂單，市場預期將帶動營收大幅成長...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側欄 -->
+                <div class="col-md-4">
+                    <!-- 股權分布 -->
+                    <div class="info-card">
+                        <h5><i class="fas fa-pie-chart me-2"></i>股權分布</h5>
+                        <canvas id="ownershipChart" width="300" height="200"></canvas>
+                        <div class="mt-3">
+                            <div class="metric-item">
+                                <span>外資持股</span>
+                                <span>78.5%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>本國法人</span>
+                                <span>15.2%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>本國個人</span>
+                                <span>6.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 十大股東 -->
+                    <div class="info-card">
+                        <h5><i class="fas fa-users me-2"></i>十大股東</h5>
+                        <div class="metric-item">
+                            <span>國發基金</span>
+                            <span>6.38%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span>行政院國家發展基金</span>
+                            <span>3.25%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span>勞工退休基金</span>
+                            <span>2.15%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span>中華郵政</span>
+                            <span>1.85%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span>台灣銀行</span>
+                            <span>1.42%</span>
+                        </div>
+                    </div>
+
+                    <!-- 公司關係圖 -->
+                    <div class="info-card">
+                        <h5><i class="fas fa-sitemap me-2"></i>公司關係</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="p-2 bg-light rounded">
+                                <strong>子公司</strong>
+                                <div class="small text-muted">台積電(南京)有限公司</div>
+                                <div class="small text-muted">台積電(美國)有限公司</div>
+                            </div>
+                            <div class="p-2 bg-light rounded">
+                                <strong>主要客戶</strong>
+                                <div class="small text-muted">Apple、NVIDIA、AMD、Qualcomm</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>投資資訊平台</h5>
+                    <p>提供專業的股票分析工具和投資決策支援</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 投資資訊平台. 保留所有權利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 營收佔比圖表
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['智慧型手機', '高效能運算', '物聯網', '汽車電子', '消費性電子'],
+                datasets: [{
+                    data: [40, 35, 10, 8, 7],
+                    backgroundColor: [
+                        '#3498db',
+                        '#e74c3c',
+                        '#f39c12',
+                        '#27ae60',
+                        '#9b59b6'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // 營收趨勢圖表
+        const revenueTrendCtx = document.getElementById('revenueTrendChart').getContext('2d');
+        new Chart(revenueTrendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: '營收 (億元)',
+                    data: [10699, 13392, 15874, 22638, 21617],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // 股權分布圖表
+        const ownershipCtx = document.getElementById('ownershipChart').getContext('2d');
+        new Chart(ownershipCtx, {
+            type: 'pie',
+            data: {
+                labels: ['外資持股', '本國法人', '本國個人'],
+                datasets: [{
+                    data: [78.5, 15.2, 6.3],
+                    backgroundColor: [
+                        '#3498db',
+                        '#e74c3c',
+                        '#f39c12'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // K線圖模擬
+        const klineCtx = document.getElementById('klineChart').getContext('2d');
+        new Chart(klineCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: '股價',
+                    data: [520, 540, 560, 580, 570, 580],
+                    borderColor: '#27ae60',
+                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

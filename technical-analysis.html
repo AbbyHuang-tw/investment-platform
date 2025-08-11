@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技術分析 - 台積電(2330) | 投資資訊平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .technical-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .indicator-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .indicator-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .positive { color: var(--success-color); }
+        .negative { color: var(--accent-color); }
+        .neutral { color: var(--warning-color); }
+        
+        .nav-pills .nav-link {
+            color: var(--primary-color);
+            border-radius: 20px;
+            margin: 0 5px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .timeframe-btn {
+            border-radius: 20px;
+            margin: 0 2px;
+        }
+        
+        .signal-badge {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-chart-line me-2"></i>投資資訊平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company-detail.html">公司詳情</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="financial-analysis.html">財務分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="technical-analysis.html">技術分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="earnings.html">財報專區</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparison.html">同業比較</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">新聞資訊</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 技術分析標題區 -->
+    <section class="technical-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>技術分析</h1>
+                    <p class="lead mb-0">台積電 (2330) - 技術指標分析</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-flex gap-2 justify-content-md-end">
+                        <button class="btn btn-outline-light btn-sm timeframe-btn">1D</button>
+                        <button class="btn btn-outline-light btn-sm timeframe-btn">1W</button>
+                        <button class="btn btn-light btn-sm timeframe-btn">1M</button>
+                        <button class="btn btn-outline-light btn-sm timeframe-btn">3M</button>
+                        <button class="btn btn-outline-light btn-sm timeframe-btn">1Y</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容 -->
+    <main class="py-5">
+        <div class="container">
+            <!-- 快速指標 -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="indicator-card text-center">
+                        <div class="indicator-value positive">$580</div>
+                        <div class="text-muted">當前股價</div>
+                        <small class="positive">+15 (+2.66%)</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="indicator-card text-center">
+                        <div class="indicator-value positive">65.2</div>
+                        <div class="text-muted">RSI</div>
+                        <span class="badge bg-success signal-badge">中性偏強</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="indicator-card text-center">
+                        <div class="indicator-value negative">0.8</div>
+                        <div class="text-muted">MACD</div>
+                        <span class="badge bg-warning signal-badge">弱勢</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="indicator-card text-center">
+                        <div class="indicator-value positive">$585</div>
+                        <div class="text-muted">目標價</div>
+                        <small class="positive">+0.86%</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分析標籤頁 -->
+            <ul class="nav nav-pills mb-4" id="technicalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="kline-tab" data-bs-toggle="pill" data-bs-target="#kline" type="button" role="tab">
+                        <i class="fas fa-chart-line me-2"></i>K線圖
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="indicators-tab" data-bs-toggle="pill" data-bs-target="#indicators" type="button" role="tab">
+                        <i class="fas fa-chart-bar me-2"></i>技術指標
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="patterns-tab" data-bs-toggle="pill" data-bs-target="#patterns" type="button" role="tab">
+                        <i class="fas fa-shapes me-2"></i>形態分析
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="support-resistance-tab" data-bs-toggle="pill" data-bs-target="#support-resistance" type="button" role="tab">
+                        <i class="fas fa-arrows-alt-v me-2"></i>支撐阻力
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="technicalTabsContent">
+                <!-- K線圖 -->
+                <div class="tab-pane fade show active" id="kline" role="tabpanel">
+                    <div class="chart-container">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>K線圖與均線</h5>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary">MA5</button>
+                                <button class="btn btn-outline-primary">MA10</button>
+                                <button class="btn btn-outline-primary">MA20</button>
+                                <button class="btn btn-outline-primary">MA60</button>
+                            </div>
+                        </div>
+                        <canvas id="klineChart" height="400"></canvas>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>成交量</h5>
+                                <canvas id="volumeChart" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>布林通道</h5>
+                                <canvas id="bollingerChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技術指標 -->
+                <div class="tab-pane fade" id="indicators" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>MACD指標</h5>
+                                <canvas id="macdChart" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>RSI指標</h5>
+                                <canvas id="rsiChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>KD指標</h5>
+                                <canvas id="kdChart" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>威廉指標</h5>
+                                <canvas id="williamsChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 形態分析 -->
+                <div class="tab-pane fade" id="patterns" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="chart-container">
+                                <h5>形態識別</h5>
+                                <canvas id="patternChart" height="300"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="chart-container">
+                                <h5>識別結果</h5>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>頭肩頂</span>
+                                        <span class="badge bg-danger">高風險</span>
+                                    </div>
+                                    <small class="text-muted">可信度: 75%</small>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>上升三角形</span>
+                                        <span class="badge bg-success">看漲</span>
+                                    </div>
+                                    <small class="text-muted">可信度: 60%</small>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>雙底形態</span>
+                                        <span class="badge bg-warning">中性</span>
+                                    </div>
+                                    <small class="text-muted">可信度: 45%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 支撐阻力 -->
+                <div class="tab-pane fade" id="support-resistance" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="chart-container">
+                                <h5>支撐阻力位分析</h5>
+                                <canvas id="supportResistanceChart" height="300"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="chart-container">
+                                <h5>關鍵價位</h5>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>阻力位 1</span>
+                                        <span class="text-danger">$590</span>
+                                    </div>
+                                    <small class="text-muted">強度: 高</small>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>阻力位 2</span>
+                                        <span class="text-danger">$600</span>
+                                    </div>
+                                    <small class="text-muted">強度: 中</small>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>支撐位 1</span>
+                                        <span class="text-success">$570</span>
+                                    </div>
+                                    <small class="text-muted">強度: 高</small>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>支撐位 2</span>
+                                        <span class="text-success">$560</span>
+                                    </div>
+                                    <small class="text-muted">強度: 中</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>投資資訊平台</h5>
+                    <p>提供專業的股票分析工具和投資決策支援</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 投資資訊平台. 保留所有權利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // K線圖模擬
+        const klineCtx = document.getElementById('klineChart').getContext('2d');
+        new Chart(klineCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+                datasets: [{
+                    label: '股價',
+                    data: [520, 540, 560, 580, 570, 580, 590, 585, 600, 595, 580, 580],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'MA5',
+                    data: [525, 545, 565, 575, 575, 580, 585, 590, 595, 590, 585, 580],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }, {
+                    label: 'MA20',
+                    data: [530, 545, 560, 570, 575, 580, 585, 590, 595, 590, 585, 580],
+                    borderColor: '#f39c12',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // 成交量圖表
+        const volumeCtx = document.getElementById('volumeChart').getContext('2d');
+        new Chart(volumeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: '成交量',
+                    data: [1200, 1500, 1800, 2000, 2200, 2400],
+                    backgroundColor: '#3498db'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // 布林通道圖表
+        const bollingerCtx = document.getElementById('bollingerChart').getContext('2d');
+        new Chart(bollingerCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: '上軌',
+                    data: [550, 570, 590, 610, 600, 610],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }, {
+                    label: '中軌',
+                    data: [520, 540, 560, 580, 570, 580],
+                    borderColor: '#3498db',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }, {
+                    label: '下軌',
+                    data: [490, 510, 530, 550, 540, 550],
+                    borderColor: '#27ae60',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // MACD圖表
+        const macdCtx = document.getElementById('macdChart').getContext('2d');
+        new Chart(macdCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: 'MACD',
+                    data: [1.2, 1.5, 1.8, 1.6, 1.4, 0.8],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: '信號線',
+                    data: [1.0, 1.3, 1.6, 1.5, 1.3, 1.0],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // RSI圖表
+        const rsiCtx = document.getElementById('rsiChart').getContext('2d');
+        new Chart(rsiCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: 'RSI',
+                    data: [45, 55, 65, 70, 65, 65],
+                    borderColor: '#f39c12',
+                    backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // KD圖表
+        const kdCtx = document.getElementById('kdChart').getContext('2d');
+        new Chart(kdCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: 'K值',
+                    data: [30, 45, 60, 75, 65, 70],
+                    borderColor: '#3498db',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }, {
+                    label: 'D值',
+                    data: [25, 35, 50, 65, 60, 65],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // 威廉指標圖表
+        const williamsCtx = document.getElementById('williamsChart').getContext('2d');
+        new Chart(williamsCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: '威廉指標',
+                    data: [-30, -45, -60, -75, -65, -70],
+                    borderColor: '#9b59b6',
+                    backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: -100,
+                        max: 0
+                    }
+                }
+            }
+        });
+
+        // 形態圖表
+        const patternCtx = document.getElementById('patternChart').getContext('2d');
+        new Chart(patternCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+                datasets: [{
+                    label: '股價走勢',
+                    data: [520, 540, 560, 580, 570, 580, 590, 585, 600, 595, 580, 580],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // 支撐阻力圖表
+        const supportResistanceCtx = document.getElementById('supportResistanceChart').getContext('2d');
+        new Chart(supportResistanceCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+                datasets: [{
+                    label: '股價',
+                    data: [520, 540, 560, 580, 570, 580, 590, 585, 600, 595, 580, 580],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: '阻力位',
+                    data: [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    tension: 0
+                }, {
+                    label: '支撐位',
+                    data: [570, 570, 570, 570, 570, 570, 570, 570, 570, 570, 570, 570],
+                    borderColor: '#27ae60',
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    tension: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

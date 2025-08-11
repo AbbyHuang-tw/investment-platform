@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財務分析 - 台積電(2330) | 投資資訊平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .analysis-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .positive { color: var(--success-color); }
+        .negative { color: var(--accent-color); }
+        
+        .nav-pills .nav-link {
+            color: var(--primary-color);
+            border-radius: 20px;
+            margin: 0 5px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .table-custom {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .table-custom th {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-chart-line me-2"></i>投資資訊平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company-detail.html">公司詳情</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="financial-analysis.html">財務分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="technical-analysis.html">技術分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="earnings.html">財報專區</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparison.html">同業比較</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">新聞資訊</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 分析標題區 -->
+    <section class="analysis-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>財務分析</h1>
+                    <p class="lead mb-0">台積電 (2330) - 深入財務指標分析</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-flex gap-2 justify-content-md-end">
+                        <button class="btn btn-outline-light btn-sm">年報</button>
+                        <button class="btn btn-outline-light btn-sm">中報</button>
+                        <button class="btn btn-light btn-sm">全部</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容 -->
+    <main class="py-5">
+        <div class="container">
+            <!-- 快速指標 -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="metric-card text-center">
+                        <div class="metric-value positive">$21,617億</div>
+                        <div class="metric-label">2023年營收</div>
+                        <small class="positive">+4.5% YoY</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card text-center">
+                        <div class="metric-value positive">52.4%</div>
+                        <div class="metric-label">毛利率</div>
+                        <small class="positive">+2.1% YoY</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card text-center">
+                        <div class="metric-value positive">41.3%</div>
+                        <div class="metric-label">營業利益率</div>
+                        <small class="positive">+1.8% YoY</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card text-center">
+                        <div class="metric-value positive">$30.03</div>
+                        <div class="metric-label">每股盈餘(EPS)</div>
+                        <small class="positive">+4.2% YoY</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分析標籤頁 -->
+            <ul class="nav nav-pills mb-4" id="analysisTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview" type="button" role="tab">
+                        <i class="fas fa-chart-bar me-2"></i>財務概覽
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profitability-tab" data-bs-toggle="pill" data-bs-target="#profitability" type="button" role="tab">
+                        <i class="fas fa-chart-line me-2"></i>獲利能力
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="efficiency-tab" data-bs-toggle="pill" data-bs-target="#efficiency" type="button" role="tab">
+                        <i class="fas fa-tachometer-alt me-2"></i>經營效率
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="liquidity-tab" data-bs-toggle="pill" data-bs-target="#liquidity" type="button" role="tab">
+                        <i class="fas fa-water me-2"></i>償債能力
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="growth-tab" data-bs-toggle="pill" data-bs-target="#growth" type="button" role="tab">
+                        <i class="fas fa-arrow-up me-2"></i>成長能力
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="analysisTabsContent">
+                <!-- 財務概覽 -->
+                <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                    <div class="table-custom">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>財務指標</th>
+                                    <th>2023</th>
+                                    <th>2022</th>
+                                    <th>2021</th>
+                                    <th>2020</th>
+                                    <th>2019</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>營收 (億元)</td>
+                                    <td class="positive">21,617</td>
+                                    <td>22,638</td>
+                                    <td>15,874</td>
+                                    <td>13,392</td>
+                                    <td>10,699</td>
+                                </tr>
+                                <tr>
+                                    <td>毛利率 (%)</td>
+                                    <td class="positive">52.4</td>
+                                    <td>59.6</td>
+                                    <td>51.6</td>
+                                    <td>53.1</td>
+                                    <td>46.0</td>
+                                </tr>
+                                <tr>
+                                    <td>營業利益率 (%)</td>
+                                    <td class="positive">41.3</td>
+                                    <td>49.5</td>
+                                    <td>40.9</td>
+                                    <td>42.3</td>
+                                    <td>34.1</td>
+                                </tr>
+                                <tr>
+                                    <td>淨利率 (%)</td>
+                                    <td class="positive">38.9</td>
+                                    <td>45.6</td>
+                                    <td>37.9</td>
+                                    <td>39.2</td>
+                                    <td>31.2</td>
+                                </tr>
+                                <tr>
+                                    <td>ROE (%)</td>
+                                    <td class="positive">28.5</td>
+                                    <td>39.8</td>
+                                    <td>29.7</td>
+                                    <td>29.1</td>
+                                    <td>21.6</td>
+                                </tr>
+                                <tr>
+                                    <td>ROA (%)</td>
+                                    <td class="positive">15.8</td>
+                                    <td>22.1</td>
+                                    <td>16.2</td>
+                                    <td>15.8</td>
+                                    <td>12.1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 獲利能力 -->
+                <div class="tab-pane fade" id="profitability" role="tabpanel">
+                    <div class="table-custom">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>獲利指標</th>
+                                    <th>2023</th>
+                                    <th>2022</th>
+                                    <th>2021</th>
+                                    <th>2020</th>
+                                    <th>2019</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>毛利率 (%)</td>
+                                    <td class="positive">52.4</td>
+                                    <td>59.6</td>
+                                    <td>51.6</td>
+                                    <td>53.1</td>
+                                    <td>46.0</td>
+                                </tr>
+                                <tr>
+                                    <td>營業利益率 (%)</td>
+                                    <td class="positive">41.3</td>
+                                    <td>49.5</td>
+                                    <td>40.9</td>
+                                    <td>42.3</td>
+                                    <td>34.1</td>
+                                </tr>
+                                <tr>
+                                    <td>淨利率 (%)</td>
+                                    <td class="positive">38.9</td>
+                                    <td>45.6</td>
+                                    <td>37.9</td>
+                                    <td>39.2</td>
+                                    <td>31.2</td>
+                                </tr>
+                                <tr>
+                                    <td>每股盈餘 (元)</td>
+                                    <td class="positive">30.03</td>
+                                    <td>30.05</td>
+                                    <td>23.01</td>
+                                    <td>20.78</td>
+                                    <td>13.32</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 經營效率 -->
+                <div class="tab-pane fade" id="efficiency" role="tabpanel">
+                    <div class="table-custom">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>效率指標</th>
+                                    <th>2023</th>
+                                    <th>2022</th>
+                                    <th>2021</th>
+                                    <th>2020</th>
+                                    <th>2019</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>總資產週轉率</td>
+                                    <td class="positive">0.85</td>
+                                    <td>0.92</td>
+                                    <td>0.78</td>
+                                    <td>0.76</td>
+                                    <td>0.68</td>
+                                </tr>
+                                <tr>
+                                    <td>存貨週轉率</td>
+                                    <td class="positive">12.5</td>
+                                    <td>11.8</td>
+                                    <td>10.2</td>
+                                    <td>9.8</td>
+                                    <td>8.5</td>
+                                </tr>
+                                <tr>
+                                    <td>應收帳款週轉率</td>
+                                    <td class="positive">8.2</td>
+                                    <td>7.9</td>
+                                    <td>7.1</td>
+                                    <td>6.8</td>
+                                    <td>6.2</td>
+                                </tr>
+                                <tr>
+                                    <td>固定資產週轉率</td>
+                                    <td class="positive">2.1</td>
+                                    <td>2.3</td>
+                                    <td>1.9</td>
+                                    <td>1.8</td>
+                                    <td>1.6</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 償債能力 -->
+                <div class="tab-pane fade" id="liquidity" role="tabpanel">
+                    <div class="table-custom">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>償債指標</th>
+                                    <th>2023</th>
+                                    <th>2022</th>
+                                    <th>2021</th>
+                                    <th>2020</th>
+                                    <th>2019</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>流動比率</td>
+                                    <td class="positive">2.8</td>
+                                    <td>2.5</td>
+                                    <td>2.3</td>
+                                    <td>2.1</td>
+                                    <td>1.9</td>
+                                </tr>
+                                <tr>
+                                    <td>速動比率</td>
+                                    <td class="positive">2.1</td>
+                                    <td>1.9</td>
+                                    <td>1.7</td>
+                                    <td>1.5</td>
+                                    <td>1.3</td>
+                                </tr>
+                                <tr>
+                                    <td>負債比率 (%)</td>
+                                    <td class="neutral">32.1</td>
+                                    <td>35.2</td>
+                                    <td>38.5</td>
+                                    <td>40.2</td>
+                                    <td>42.8</td>
+                                </tr>
+                                <tr>
+                                    <td>利息保障倍數</td>
+                                    <td class="positive">15.2</td>
+                                    <td>18.5</td>
+                                    <td>12.8</td>
+                                    <td>11.5</td>
+                                    <td>9.8</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 成長能力 -->
+                <div class="tab-pane fade" id="growth" role="tabpanel">
+                    <div class="table-custom">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>成長指標</th>
+                                    <th>2023</th>
+                                    <th>2022</th>
+                                    <th>2021</th>
+                                    <th>2020</th>
+                                    <th>2019</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>營收成長率 (%)</td>
+                                    <td class="positive">4.5</td>
+                                    <td>42.6</td>
+                                    <td>18.5</td>
+                                    <td>25.2</td>
+                                    <td>3.7</td>
+                                </tr>
+                                <tr>
+                                    <td>淨利成長率 (%)</td>
+                                    <td class="positive">4.2</td>
+                                    <td>70.4</td>
+                                    <td>15.2</td>
+                                    <td>50.0</td>
+                                    <td>-1.7</td>
+                                </tr>
+                                <tr>
+                                    <td>EPS成長率 (%)</td>
+                                    <td class="positive">4.2</td>
+                                    <td>70.4</td>
+                                    <td>15.2</td>
+                                    <td>50.0</td>
+                                    <td>-1.7</td>
+                                </tr>
+                                <tr>
+                                    <td>總資產成長率 (%)</td>
+                                    <td class="positive">8.5</td>
+                                    <td>15.2</td>
+                                    <td>12.8</td>
+                                    <td>18.5</td>
+                                    <td>9.2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>投資資訊平台</h5>
+                    <p>提供專業的股票分析工具和投資決策支援</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 投資資訊平台. 保留所有權利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
